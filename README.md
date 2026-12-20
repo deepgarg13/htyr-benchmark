@@ -82,10 +82,15 @@ That collapse is the central result. A random split made the model look deployab
 split shows it cannot generalise to new chemistry. **Generative design against this target is
 blocked, not merely suboptimal.**
 
-**The literature has a ceiling.** Extrapolating the scaffold-split learning curve, the entire
-1,622-compound aggregated literature reaches only rho 0.347. Interpolating the random-split curve, roughly
-**235** compounds measured consistently in one lab would reach rho 0.40. The scaffold-split curve
-never reaches it.
+**The constraint is the human corpus, not the size of the literature.**
+*(Corrected 20-12-2026 — see CORRECTIONS.md 9.)* An earlier version of this README reported a
+literature ceiling at rho 0.347 and a requirement of ~235 consistently measured compounds. Both
+were artefacts of the 12-descriptor featurisation. With 2048-bit Morgan fingerprints the same
+1,622 native-species compounds (450 Bemis-Murcko scaffolds) reach scaffold-split rho **0.651**
+and EF@20% **2.65**, clearing both gate conditions. The 77 human compounds span **34** scaffolds,
+2.3 compounds each, and support no measurable learning curve at all: from n = 15 to n = 60 the
+four configurations lie inside each other's error bars. The 235-compound figure is withdrawn,
+not revised.
 
 **Transfer from mushroom data does not work.** Stacking-based transfer failed. On 17 compounds
 with paired human and mushroom measurements, rho is +0.26 (not significant) — the honest reading
@@ -161,8 +166,8 @@ their own mistakes is not a benchmark.
 ## Contributing
 
 The bottleneck is human-enzyme data, not methods. If you hold human tyrosinase potency
-measurements — published or otherwise — adding them to the benchmark raises the ceiling for
-everyone working on this target. Open an issue.
+measurements — published or otherwise — adding them to the benchmark is what makes this target
+measurable for everyone working on it. Open an issue.
 
 Additions follow the inclusion rules in `BENCHMARK_LOCKED.md`, are recorded as dated amendments,
 and re-hash the benchmark.

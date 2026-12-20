@@ -57,3 +57,23 @@ open and no generative design was attempted.
 Anchor-order detail for attempt 1a — `{rucinol: 58, kojic: 58, arbutin: 33, hydroquinone: 75}`.
 Arbutin, which is nearly inactive against the human enzyme, is ranked 25 places better than
 rucinol. The species mismatch reproduces inside the gate.
+
+## Learning curves - 20-12-2026
+
+Five replicates per point, RF 200 trees, size-corrected rho. Within a replicate the test
+set is drawn before the training set and held fixed across every training size. Full
+curves in results/learning_curves_rebuilt.csv; script code/48_learning_curves.py.
+
+| Dataset | Features | Split | n_train | rho | EF@20% | Verdict |
+|---|---|---|---|---|---|---|
+| mushroom (1,622) | morgan | scaffold | 1,300 | **+0.633 +- 0.021** | **2.65 +- 0.29** | **PASS 1' and 2** |
+| mushroom | morgan | scaffold | 1,000 | +0.651 +- 0.040 | - | - |
+| mushroom | morgan | random | 1,000 | +0.805 +- 0.014 | - | - |
+| mushroom | desc | scaffold | 1,300 | +0.281 +- 0.129 | 1.72 +- 0.25 | FAIL 2 |
+| mushroom | desc | random | 1,000 | +0.621 +- 0.015 | - | - |
+| human (77) | desc | scaffold | 60 | +0.512 +- 0.325 | 1.96 +- 1.28 | NOT ADJUDICABLE |
+| human | morgan | scaffold | 60 | +0.253 +- 0.288 | 1.56 +- 1.01 | NOT ADJUDICABLE |
+
+The human rows are not adjudicable for the same reason as attempt 5: the standard
+deviations exceed the range of the curve. No training-set size can be estimated from
+the human data, and the earlier 235-compound figure is withdrawn (CORRECTIONS.md 9).

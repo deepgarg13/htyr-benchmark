@@ -128,3 +128,32 @@ most valuable sources: papers assaying both enzymes on the same compound series.
 
 *Fix:* dual-assay papers promoted to highest priority. These supply the paired measurements used in
 the transfer analysis.
+
+## 9 - 20-12-2026 - A ceiling attributed to the literature was a limit of our featurisation
+
+WHAT WAS CLAIMED. That scaffold-split performance on the aggregated literature tops out
+near rho = 0.347, clearing condition 1' by a margin of 0.047; and that roughly 235
+consistently measured compounds would be needed to reach rho = 0.40.
+
+WHAT IS TRUE. Both figures were measured with the 12 RDKit descriptors of section 2.7.
+Re-running the same curves with Morgan fingerprints (radius 2, 2048 bits) on the same
+1,622 mushroom compounds gives scaffold-split rho = 0.651 at n = 1,000 and EF@20% =
+2.65 +- 0.29 at n = 1,300 - clearing BOTH gate conditions, at a fiftieth of the
+training-set size the old reading implied. The descriptor curve at the same n reaches
+rho = 0.281 and EF 1.72 +- 0.25, and fails. The ceiling was ours, not the literature's.
+
+THE 235-COMPOUND FIGURE IS WITHDRAWN, NOT REVISED. It came from interpolating a
+human-data curve. Across training sizes 15 to 60 the four human configurations have
+standard deviations of 0.25 to 0.39 over five draws, on test sets of 11 (scaffold) and
+15 (random) compounds. The descriptors/scaffold series reads +0.089 at n = 25 and
++0.512 at n = 60 - a difference well inside its own error bars. Interpolating it
+returns a number that is a property of the noise.
+
+HOW IT WAS FOUND. A model-class comparison run for an unrelated reason showed mushroom
+morgan/RF passing the gate under scaffold splitting, which the "literature ceiling"
+reading said was impossible.
+
+CONSEQUENCE. Manuscript title, abstract, section 3.7, Table 5, Figure 3, section 5.3
+and the conclusions were rewritten. Section 3.5 gained a second positive control: the
+gate is passable by a method of the class we applied, on data of the kind available,
+so the human failures are not an artefact of thresholds set too high.

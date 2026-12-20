@@ -129,3 +129,19 @@ copper against a crystallographic 3.50 A.
 
 No benchmark content, gate condition or recorded attempt changes. This amendment withdraws a
 claim about the receptor only.
+
+## AMENDMENT 20-12-2026 - learning-curve ceiling withdrawn
+
+No condition, threshold, compound set or hash changes. This amendment records a
+withdrawn INTERPRETATION, not a change to the benchmark.
+
+WITHDRAWN: that the aggregated literature imposes a ceiling near rho = 0.347 under
+scaffold splitting, and that ~235 consistently measured compounds would reach rho = 0.40.
+
+GROUND: with Morgan fingerprints (radius 2, 2048 bits) the same 1,622 mushroom compounds
+reach scaffold-split rho = 0.651 (n = 1,000) and EF@20% 2.65 +- 0.29 (n = 1,300), passing
+conditions 1' and 2. The earlier figures were specific to the 12-descriptor featurisation.
+
+STANDING: the gate, its four conditions, the locked compound sets and every hash above
+are unchanged. Attempts 1-5 and the positive control stand as recorded. See
+CORRECTIONS.md entry 9 and results/learning_curves_rebuilt.csv.

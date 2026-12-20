@@ -106,16 +106,43 @@ retained. The same collapse on the single holdout model runs 0.464 to 0.191, 41%
 
 - The holdout number in section 4 is generous. It came from a random split, which lets structurally
   near-identical compounds fall on both sides.
-- Interpolating the random-split curve, size-corrected rho 0.40 arrives at roughly **n = 235**
-  consistently measured compounds (0.308 at n=150, 0.417 at n=250).
-- The scaffold-split curve **never reaches 0.40**. The entire 1,600-compound aggregated literature,
-  spanning 385 scaffolds, tops out at 0.347.
+- ~~Interpolating the random-split curve, size-corrected rho 0.40 arrives at roughly n = 235
+  consistently measured compounds.~~ **WITHDRAWN 20-12-2026** (CORRECTIONS.md 9). The figure was
+  interpolated from a human-data curve whose standard deviations exceed its own range. No
+  training-set size can be estimated from the human data.
+- ~~The scaffold-split curve never reaches 0.40; the aggregated literature tops out at 0.347.~~
+  **WITHDRAWN 20-12-2026.** That ceiling belonged to the 12-descriptor featurisation, not to the
+  data — see section 5b.
 - Generative design against this target is therefore blocked rather than suboptimal: a model that
   cannot rank unseen scaffolds cannot score molecules it has just invented.
 
 Size correction is itself a small-data phenomenon: it moves rho from 0.112 to 0.076 at n=40 and
 from 0.6041 to 0.6028 at n=1000. The confound bites hardest in exactly the regime this target
 occupies.
+
+### 5b. Learning curves rebuilt with Morgan fingerprints (20-12-2026)
+
+The table above was measured with the 12-descriptor featurisation and is retained as the record.
+Repeating it with 2048-bit Morgan fingerprints changes the conclusion. Five replicates per point,
+RF 200 trees, size-corrected rho; within a replicate the test set is drawn before the training set
+and held fixed across every training size. Script `code/48_learning_curves.py`, curves in
+`results/learning_curves_rebuilt.csv`.
+
+| Dataset | Features | random-split rho | scaffold-split rho | retained |
+|---|---|---|---|---|
+| mushroom, n = 1,000 | 12 descriptors | 0.621 | 0.393 | 63% |
+| mushroom, n = 1,000 | Morgan 2048 | **0.805** | **0.651** | 81% |
+| human, n = 60 | 12 descriptors | 0.307 | 0.512 | — |
+| human, n = 60 | Morgan 2048 | 0.194 | 0.253 | — |
+
+EF@20% under scaffold splitting at the largest n: mushroom/Morgan **2.65 +- 0.29 (PASS
+condition 2)**, mushroom/descriptors 1.72 +- 0.25 (FAIL), human/descriptors 1.96 +- 1.28,
+human/Morgan 1.56 +- 1.01. The human values are not adjudicable: their standard deviations are
+comparable to the threshold itself.
+
+Compound and scaffold counts: mushroom 1,622 compounds across 450 Bemis-Murcko scaffolds
+(3.6 each); human 77 across 34 (2.3 each). That 20-fold gap in compounds and 13-fold gap in
+scaffolds, not the aggregate size of the literature, is what the human curves run into.
 
 ## 6. Mushroom data does not transfer
 
