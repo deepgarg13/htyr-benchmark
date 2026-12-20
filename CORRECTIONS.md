@@ -109,8 +109,9 @@ Caught only because a numbering assertion had been added later.
 One mushroom subsample was scored 20 times and its cross-validation-seed standard deviation was
 presented as comparable to between-subsample variance. These measure different things.
 
-*Fix:* 150 independent subsample draws (`37_percentile.py`). The consistency multiplier in
-`RESULTS.md` section 7 comes from the corrected analysis.
+*Fix:* 150 independent subsample draws (`37_percentile.py`). The percentile and the
+papers-per-compound figures in `RESULTS.md` section 7 come from that corrected analysis. The
+"consistency multiplier" this entry previously pointed to does not: see entry 13.
 
 ## 7. Erroneous censoring note in the lock file
 
@@ -190,3 +191,73 @@ from a linear fit in log10(n), which is the "fitted trend" flagged in the author
 CONSEQUENCE. Manuscript section 2.9 rewritten; abstract, 3.6, 3.7, limitations and the Bemis
 reference annotation corrected; a Butina 1999 reference added; a limitations paragraph added on
 the two definitions. RESULTS.md section 5 relabelled. Error count raised to ten.
+
+
+## 11 - 20-12-2026 - A modellability measure was captioned as internal consistency
+
+`37_percentile.py` computes, for each compound set, the size-corrected Spearman correlation of
+five-fold cross-validated predictions against measured pAct. That is a measure of how well a set
+can be modelled. The manuscript's Figure 3(b) legend and Section 3.9, and `README.md` and
+`RESULTS.md` section 7, described the plotted quantity as an "internal-consistency score".
+
+WHAT IS TRUE. The human set does sit at the 97th percentile of 150 equally sized mushroom
+subsamples, beating 146 of 150, at size-corrected rho +0.455 against a subsample mean of +0.051
+(SD 0.217). Assay consistency is a plausible *explanation* for that ranking. It is not what the
+ranking measures. Consistency is measured separately and independently, as compounds per source
+paper: 4.4 for the human set against 1.3 for the mushroom literature.
+
+*Cause:* the interpretation was written into the label. Found by reading the script rather than
+the prose.
+
+*Fix:* figure legend, Section 3.9, `README.md` and `RESULTS.md` section 7 all now name the
+quantity as size-corrected cross-validated rho and keep consistency as the interpretation.
+
+
+## 12 - 20-12-2026 - A published enrichment claim was contradicted before it had been read
+
+Section 3.5 stated that the positive control's result "does not support the description of 2Y9X
+as a surrogate with high enrichment capacity for human tyrosinase activity". That description is
+Kang, Tong and Li, *ACS Omega* 2025;10(34):38922-38932 (doi:10.1021/acsomega.5c04807). The claim
+was challenged before the basis for it had been established.
+
+WHAT IS TRUE. The description rests on a retrospective ROC analysis separating 30 known hsTYR
+actives from 1,600 DUD-E decoys, on which 2Y9X reached ROC 0.70, AUC 0.69, RIE 2.83. Our positive
+control measured something different: enrichment factor at the top 20% of a graded potency
+series, which did not exceed 1.01. The two measure different tasks on different compound sets and
+are not in conflict.
+
+WHY IT STILL MATTERS. Separating annotated actives from property-matched decoys is an easier
+problem than ranking compounds by potency, and ranking is what a prospective programme needs,
+since every molecule it considers is a candidate rather than a known negative. An AUC of 0.69 on
+the first task does not license the second, and the second was not tested.
+
+*Cause:* a claim quoted from an abstract-level reading and treated as refuted by a metric that
+does not address it.
+
+*Fix:* Section 3.5 rewritten to state both metrics and to make the inference, not the number, the
+point of disagreement. Section 1 now reports what the analysis measured. The paper no longer
+asserts a contradiction.
+
+
+## 13 - 20-12-2026 - A consistency multiplier with no computation behind it
+
+`README.md` and `RESULTS.md` section 7 reported "a multiplier of 8.2-8.5x" for the human set's
+consistency advantage, and CORRECTIONS entry 6 attributed it to the corrected percentile
+analysis.
+
+WHAT IS TRUE. `37_percentile.py` prints twelve values: human raw and size-corrected rho, the
+mushroom subsample mean, SD and 5th/95th percentiles for both, the percentile rank, the number of
+draws beaten, and papers-per-compound for each set. It computes no multiplier. Its only divisions
+compute compounds per paper. The papers-per-compound ratio is 4.4/1.3 = 3.4, not 8.2-8.5.
+
+Nor would such a figure be meaningful. It could only be a ratio of mean Spearman coefficients,
+and the denominator is the mean of a distribution centred near zero and spanning negative values
+(+0.051, SD 0.217). A ratio taken against that is a ratio against noise, and rho is not on a
+ratio scale in any case.
+
+*Cause:* a derived figure written into the prose without being computed, and then given a
+provenance in the corrections log.
+
+*Fix:* removed from the manuscript, `README.md` and `RESULTS.md`; entry 6's attribution
+corrected. The percentile, the draw counts and the papers-per-compound figures stand, as printed
+by the script.

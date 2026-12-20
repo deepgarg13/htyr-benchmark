@@ -96,12 +96,17 @@ four configurations lie inside each other's error bars. The 235-compound figure 
 not revised.
 
 **Transfer from mushroom data does not work.** Stacking-based transfer failed. On 17 compounds
-with paired human and mushroom measurements, rho is +0.26 (not significant) — the honest reading
-is that mushroom potency is *uninformative* about human potency, not that it is anti-correlated.
+with paired human and mushroom measurements, rho is +0.26, with a 95% bootstrap interval of
+-0.32 to +0.73. The honest reading is that the relationship is *undetermined* at this n: the
+interval contains strong positive correlation, no correlation and moderate anti-correlation
+alike. Earlier versions of this README called it anti-correlated, then uninformative; both
+claimed more than 17 pairs can support.
 
-**The literature gives consistency or breadth, never both.** The human-enzyme subset sits at the
-97th percentile of equally sized mushroom subsamples for internal consistency (150 draws), a
-multiplier of 8.2–8.5x, at 4.4 compounds per paper against 1.3.
+**The literature gives consistency or breadth, never both.** Across 150 independent subsample
+draws, the human-enzyme subset sits at the 97th percentile of equally sized mushroom subsamples
+for *size-corrected cross-validated rho* (+0.455 against a subsample mean of +0.051), beating
+146 of 150. Consistency is the proposed explanation for that ranking, not the quantity ranked;
+it is measured separately as 4.4 compounds per source paper against 1.3.
 
 Full numbers and provenance: [`RESULTS.md`](RESULTS.md).
 

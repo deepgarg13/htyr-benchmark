@@ -151,9 +151,12 @@ scaffolds, not the aggregate size of the literature, is what the human curves ru
 ## 6. Mushroom data does not transfer
 
 Stacking-based transfer from mushroom to human failed (`34_transfer.py`). On the 17 compounds with
-paired measurements, rho is +0.26, not significant. The defensible reading is that mushroom potency
-is **uninformative** about human potency — not anti-correlated, which a small positive point
-estimate cannot support.
+paired measurements, rho is +0.26, with a 95% bootstrap interval of -0.32 to +0.73 (10,000
+resamples; p = 0.31). The defensible reading is that the relationship is **undetermined** at this
+n. An earlier version called it anti-correlated, which a small positive point estimate cannot
+support; calling it uninformative claimed almost as much, since an interval spanning -0.32 to
++0.73 does not establish absence of information either. Seventeen pairs settle nothing in either
+direction, which is the finding.
 
 Note the structural asymmetry. The binuclear copper cage used in the human receptor was
 transplanted *from mushroom tyrosinase* (PDB 2Y9X) at 0.41 A RMSD. The catalytic centre is
@@ -163,8 +166,10 @@ species difference lives in the pocket periphery, not the metal site.
 ## 7. Consistency and breadth are not simultaneously available
 
 `37_percentile.py`, 150 independent subsample draws: the human-enzyme subset sits at the 97th
-percentile of equally sized mushroom subsamples for internal consistency, a multiplier of
-8.2–8.5x, at 4.4 compounds per paper against 1.3.
+percentile of equally sized mushroom subsamples for **size-corrected cross-validated rho**
+(human +0.455; subsample mean +0.051, SD 0.217), beating 146 of 150 draws. That is a measure of
+how well each set can be modelled. Consistency is the proposed explanation for the ranking, and
+is measured separately: 4.4 compounds per source paper against 1.3.
 
 Independently, from the literature rather than from this curation: Roulier et al. 2020 Figure 7 is
 the field's complete set of hsTYR inhibitors measured against the isolated enzyme — **25
