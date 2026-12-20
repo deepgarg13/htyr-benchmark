@@ -86,9 +86,13 @@ A model can order a series correctly and still be useless for picking which comp
 This is the central result.
 
 `data/curated/learning_curve.csv` (random split) against `data/curated/scaffold_curve.csv`
-(Bemis–Murcko scaffold split), both size-corrected:
+(chemical-series split: Butina clustering of Morgan-1024 fingerprints at Tanimoto distance
+0.5, whole series held out across five folds), both size-corrected. **Note 20-12-2026:** this
+was described as a Bemis-Murcko scaffold split in earlier versions. It is not one - see
+CORRECTIONS.md 10. The rebuilt curves in section 5b do use Bemis-Murcko frameworks, so the two
+tables are not like-for-like:
 
-| n | random-split rho | scaffold-split rho | scaffolds |
+| n | random-split rho | series-split rho | series |
 |---|---|---|---|
 | ~50 | 0.076 (n=40) | −0.018 | 42 |
 | 100 | 0.156 | 0.032 | 73 |
@@ -98,7 +102,7 @@ This is the central result.
 | 1100 | 0.603 (n=1000) | 0.322 | 316 |
 | ~1500 | **0.648** | **0.347** (n=1600) | 385 |
 
-At comparable size, random split reaches rho 0.648 where scaffold split reaches 0.347 — 54%
+At comparable size, random split reaches rho 0.648 where the series split reaches 0.347 — 54%
 retained. The same collapse on the single holdout model runs 0.464 to 0.191, 41% retained
 (`41_scaffold_split.py`).
 

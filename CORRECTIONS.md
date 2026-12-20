@@ -157,3 +157,36 @@ CONSEQUENCE. Manuscript title, abstract, section 3.7, Table 5, Figure 3, section
 and the conclusions were rewritten. Section 3.5 gained a second positive control: the
 gate is passable by a method of the class we applied, on data of the kind available,
 so the human failures are not an artefact of thresholds set too high.
+
+## 10 - 20-12-2026 - A chemical-series split was described throughout as a Bemis-Murcko scaffold split
+
+WHAT WAS CLAIMED. That the learning curves in RESULTS.md section 5, the 0.464 -> 0.191 holdout
+collapse, and the corresponding manuscript sections used a Bemis-Murcko scaffold split, grouped
+with GroupKFold.
+
+WHAT IS TRUE. Both 41_scaffold_split.py and 42_scaffold_curve.py group compounds by Butina
+clustering of Morgan-1024 fingerprints at a Tanimoto distance cutoff of 0.5, and hold whole
+clusters out across five folds assigned by permuting the cluster indices. Neither uses
+Bemis-Murcko frameworks for splitting - 41 computes Murcko scaffolds only to print a count - and
+neither uses GroupKFold. The scripts themselves call the groups "series"; the write-up called
+them scaffolds.
+
+SCALE OF THE DIFFERENCE. On the same 1,622 native-species compounds: 385 Butina series against
+450 Murcko scaffolds. Two compounds can share a Murcko framework and fall in different series,
+or the reverse. The two groupings are not interchangeable and results from them are not
+comparable as like-for-like.
+
+CONSEQUENCE FOR CORRECTION 9. Entry 9 attributed the rho 0.347 ceiling to the 12-descriptor
+featurisation. Old-versus-new changed both the featurisation AND the grouping, so that
+comparison alone does not support the attribution. It is supported instead by the within-run
+comparison in results/learning_curves_rebuilt.csv, where the Bemis-Murcko split is held fixed
+and descriptors reach rho 0.393 against Morgan at 0.651 (n = 1,000). Entry 9 stands; its
+reasoning is now stated on that basis.
+
+ALSO DIFFERING between the old and rebuilt procedures: 300-400 trees against 200; five-fold
+cross-validation inside each subsample against a single held-out test set; and an extrapolation
+from a linear fit in log10(n), which is the "fitted trend" flagged in the author notes.
+
+CONSEQUENCE. Manuscript section 2.9 rewritten; abstract, 3.6, 3.7, limitations and the Bemis
+reference annotation corrected; a Butina 1999 reference added; a limitations paragraph added on
+the two definitions. RESULTS.md section 5 relabelled. Error count raised to ten.

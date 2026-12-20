@@ -74,8 +74,11 @@ term fixed the geometry — closest ligand oxygen to copper moved from 5.74 A to
 against crystal-pose RMSD — and did not fix the ranking.
 
 **Ligand-based ML works within scaffold series and collapses across them.** Attempt 5 passed
-condition 1 on a random split and failed enrichment. Under a scaffold split (GroupKFold on
-Bemis-Murcko frameworks) the same model drops from rho 0.464 to **0.191** — 41% retained.
+condition 1 on a random split and failed enrichment. Under a chemical-series split (Butina clustering of
+Morgan-1024 fingerprints at Tanimoto 0.5, whole series held out across five folds) the same
+model drops from rho 0.464 to **0.191** — 41% retained. *(Corrected 20-12-2026: described as a
+GroupKFold split on Bemis-Murcko frameworks in earlier versions. It is neither — see
+CORRECTIONS.md 10.)*
 Structure-based features degrade identically.
 
 That collapse is the central result. A random split made the model look deployable; the scaffold
